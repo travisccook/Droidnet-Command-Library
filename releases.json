@@ -4,7 +4,7 @@
   "latest": {
     "libraryVersion": "4.7.0",
     "schemaVersion": "v1",
-    "releasedAt": "2026-10-24",
+    "releasedAt": "2026-12-10",
     "url": "https://raw.githubusercontent.com/travisccook/droidnet-command-library/main/libraries/manifest.json",
     "notes": "Minor: R2 Uppity Spinner ALT updated for firmware 4.0.0-beta.1 (the v4 rewrite; it keeps every v3 :P/#P command). Added: #PRESUME (release a latched E-STOP), #PSTATE, #PCLEARFAULT, #PROTARYTEST<turns>, #PRANDOMLIGHT<mode> (new enum uppity.randomLight) and #PMESHHB<seconds>. :PX and :PH keep their ids and templates with names that say what they do on v4 (:PX latches; :PH lowers safely, homing the head first). The six new commands are marked (v4); #PRC (RC/PPM mode) is kept and marked v3 only: v4 has no RC input and ignores it. The board's routing note describes v4. No ids removed or renamed; other boards unchanged."
   },
