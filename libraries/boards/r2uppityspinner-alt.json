@@ -1,6 +1,6 @@
 {
   "$schema": "droidnet-command-library/library/v1",
-  "generatedFrom": "Uppity Spinner ALT v4.0.0-beta.1 (the clean-sheet rewrite, highfalutintodd/R2UppitySpinner_ALT); based on the community v3.5.3 entry",
+  "generatedFrom": "Uppity Spinner ALT v4.0.0-beta.2 (the clean-sheet rewrite, highfalutintodd/R2UppitySpinner_ALT); based on the community v3.5.3 entry",
   "enums": {
     "uppity.lightMode": {
       "label": "Light Kit Mode",
@@ -177,14 +177,14 @@
       "name": "R2 Uppity Spinner ALT (Periscope)",
       "kind": "device-native",
       "confidence": "community",
-      "firmware": "v4.0.0-beta.1",
+      "firmware": "v4.0.0-beta.2",
       "routing": {
         "class": "broadcast",
         "nativeWrapper": "none",
         "durationSuffix": {
           "supported": false
         },
-        "notes": "Every v3 :P/#P command keeps its syntax, so this entry also drives boards on v3.5.3 and later; the commands marked (v4) are new in 4.0, and RC mode is v3 only. v4: the same :P/#P grammar on the command serial (Marcduino bus), the USB console and, when the builder turns it on, the WCB mesh as its own client device (off by default). :PX, ?STOP and &ESTOP latch an E-STOP that only #PRESUME, the board's web page or &ESTOP,RESET releases. With the mesh on it sends &PERI,HB/POS/STATE/FAULT telemetry. Settings, unlocking and rescue commands are refused from the mesh; the bus refuses the rescue override."
+        "notes": "Every v3 :P/#P command keeps its syntax, so this entry also drives boards on v3.5.3 and later; the commands marked (v4) are new in 4.0, and RC mode is v3 only. v4: the same :P/#P grammar on the command serial (Marcduino bus), the USB console and, when the builder turns it on, the WCB mesh as its own client device (off by default). :PX, ?STOP and &ESTOP latch an E-STOP that only #PRESUME, the board's web page or &ESTOP,RESET releases. With the mesh on it sends &PERI,HB/POS/STATE/FAULT telemetry. Settings, unlocking and rescue commands are refused from the mesh; the bus refuses the rescue override. From 4.0.0-beta.2, :PP0 only ever goes down and :PP100 only ever up: after a power-up away from both switches :PP0 is refused until a switch is reached, so use :PH (it rises to the top first, then lowers)."
       },
       "commands": [
         {
@@ -293,7 +293,7 @@
         },
         {
           "id": "uppity.lifter.home.speed",
-          "name": "Return Home (with speed)",
+          "name": "Lower Safely (with speed)",
           "safety": "movement",
           "encoder": "template",
           "template": ":PH{speed}",
