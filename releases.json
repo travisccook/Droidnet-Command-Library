@@ -2,17 +2,17 @@
   "$schema": "droidnet-command-library/releases/v1",
   "_comment": "Update pointer for the 'Update Library' flow. A device fetches this file, compares latest.libraryVersion to its installed catalog, and (if newer) downloads latest.url (the catalog manifest), then fetches each board listed in manifest.boards in order, validates them, and loads them via loadLibrary(boards, { libraryVersion }).",
   "latest": {
-    "libraryVersion": "4.7.1",
+    "libraryVersion": "4.8.0",
     "schemaVersion": "v1",
-    "releasedAt": "2026-12-12",
+    "releasedAt": "2026-12-29",
     "url": "https://raw.githubusercontent.com/travisccook/droidnet-command-library/main/libraries/manifest.json",
-    "notes": "Patch: R2 Uppity Spinner ALT updated for firmware 4.0.0-beta.2. The board's firmware field and routing note now say 4.0.0-beta.2, and the note adds that :PP0 only ever goes down and :PP100 only ever up (after a power-up away from both switches :PP0 is refused until a switch is reached; :PH rises to the top first, then lowers). :PH{speed} is renamed Lower Safely (with speed) to match :PH. No ids, templates or params change; board and command counts are unchanged."
+    "notes": "Minor: R2 Uppity Spinner ALT updated for firmware 4.0.0-beta.5. Added: :PM{level},<minutes> (a timed show that stows the periscope at the end), :PM0 (random mode off; firmware before 4.0.0-beta.4, v3 included, starts random mode on it) and #PSOFTHOME<0/1> (gentle finish when homing). The routing note adds the seek rule from beta.2 (:PP0 only ever goes down, :PP100 only ever up; after a power-up away from both switches :PP0 is refused until a switch is reached, so :PH is the way down) and which firmware each new command needs. :PH{speed} is renamed Lower Safely (with speed) to match :PH. No ids removed or renamed; other boards unchanged."
   },
   "libraries": [
     {
       "id": "droidnet-astromech",
       "name": "DroidNet Astromech Boards",
-      "libraryVersion": "4.7.1",
+      "libraryVersion": "4.8.0",
       "schemaVersion": "v1",
       "url": "https://raw.githubusercontent.com/travisccook/droidnet-command-library/main/libraries/manifest.json"
     }
