@@ -1,0 +1,233 @@
+{
+  "$schema": "droidnet-command-library/library/v1",
+  "enums": {
+    "smokecell.lights": {
+      "label": "Lights",
+      "values": [
+        {
+          "code": "LMR",
+          "label": "All three"
+        },
+        {
+          "code": "LM",
+          "label": "Left & Middle"
+        },
+        {
+          "code": "LR",
+          "label": "Left & Right"
+        },
+        {
+          "code": "MR",
+          "label": "Middle & Right"
+        },
+        {
+          "code": "L",
+          "label": "Left"
+        },
+        {
+          "code": "M",
+          "label": "Middle"
+        },
+        {
+          "code": "R",
+          "label": "Right"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "droidnet-smokecell",
+      "name": "SmokeCell · DroidNet",
+      "kind": "device-native",
+      "confidence": "community",
+      "firmware": "travisccook/DroidNet-SmokeCell 1.0.0",
+      "routing": {
+        "class": "broadcast",
+        "nativeWrapper": "none",
+        "notes": "A smoke cell on the WCB mesh. Send to it by name: ;wSmokeCell,#SMS5. Every time is in seconds and runs on the cell. Lights and strobe take it as |seconds at the end; without it, lights stay on 3 s and a strobe runs 1 s. There is no maximum, and 0 turns off what the command names. Never make smoke with a dry tank. Flashing above 3 a second, and random, can trigger seizures in sensitive people.",
+        "durationSuffix": {
+          "supported": true,
+          "sep": "|",
+          "unit": "seconds",
+          "max": 99999
+        }
+      },
+      "categories": [
+        "Lighting",
+        "Power",
+        "System"
+      ],
+      "commands": [
+        {
+          "id": "smokecell.lights",
+          "name": "Lights On",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SML:{lights}",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.lights",
+              "default": "LMR"
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SML:LMR",
+            "#SML:LMR|3",
+            "#SML:LR|10",
+            "#SML:M|0"
+          ],
+          "commentLabel": "Smoke cell lights {lights}"
+        },
+        {
+          "id": "smokecell.strobe",
+          "name": "Strobe",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SMT:{lights},{speed}",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.lights",
+              "default": "LMR"
+            },
+            {
+              "name": "speed",
+              "label": "Flashes a second (1–20; above 3 can trigger seizures)",
+              "type": "int",
+              "min": 1,
+              "max": 20,
+              "default": 3,
+              "required": true
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SMT:LMR,3",
+            "#SMT:LMR,3|1",
+            "#SMT:LMR,8|10"
+          ],
+          "commentLabel": "Smoke cell strobe {lights} {speed}/s"
+        },
+        {
+          "id": "smokecell.strobe.random",
+          "name": "Strobe, Random",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SMT:{lights},R",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.lights",
+              "default": "LMR"
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SMT:M,R",
+            "#SMT:M,R|10",
+            "#SMT:R,R|1"
+          ],
+          "commentLabel": "Smoke cell random flashes {lights}"
+        },
+        {
+          "id": "smokecell.smoke",
+          "name": "Smoke",
+          "safety": "power",
+          "category": "Power",
+          "encoder": "template",
+          "template": "#SMS{seconds}",
+          "params": [
+            {
+              "name": "seconds",
+              "label": "Seconds (0 = off)",
+              "type": "int",
+              "min": 0,
+              "max": 99999,
+              "default": 3,
+              "required": true
+            }
+          ],
+          "supportsDuration": false,
+          "examples": [
+            "#SMS3",
+            "#SMS0"
+          ],
+          "commentLabel": "Smoke {seconds} s"
+        },
+        {
+          "id": "smokecell.fans",
+          "name": "Fans",
+          "safety": "power",
+          "category": "Power",
+          "encoder": "template",
+          "template": "#SMF{seconds}",
+          "params": [
+            {
+              "name": "seconds",
+              "label": "Seconds (0 = off)",
+              "type": "int",
+              "min": 0,
+              "max": 99999,
+              "default": 5,
+              "required": true
+            }
+          ],
+          "supportsDuration": false,
+          "examples": [
+            "#SMF5",
+            "#SMF40"
+          ],
+          "commentLabel": "Smoke cell fans {seconds} s"
+        },
+        {
+          "id": "smokecell.off",
+          "name": "Everything Off",
+          "safety": "cosmetic",
+          "category": "Power",
+          "encoder": "template",
+          "template": "#SMX",
+          "params": [],
+          "supportsDuration": false,
+          "examples": [
+            "#SMX"
+          ],
+          "commentLabel": "Smoke cell off"
+        },
+        {
+          "id": "smokecell.info",
+          "name": "Version",
+          "safety": "cosmetic",
+          "category": "System",
+          "encoder": "template",
+          "template": "#SMI",
+          "params": [],
+          "supportsDuration": false,
+          "examples": [
+            "#SMI"
+          ],
+          "commentLabel": "Smoke cell version"
+        },
+        {
+          "id": "smokecell.state",
+          "name": "State",
+          "safety": "cosmetic",
+          "category": "System",
+          "encoder": "template",
+          "template": "#SMQ",
+          "params": [],
+          "supportsDuration": false,
+          "examples": [
+            "#SMQ"
+          ],
+          "commentLabel": "Smoke cell state"
+        }
+      ]
+    }
+  ]
+}
