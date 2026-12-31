@@ -1,6 +1,6 @@
 {
   "$schema": "droidnet-command-library/library/v1",
-  "generatedFrom": "Uppity Spinner ALT v4.0.0-beta.5 (the clean-sheet rewrite, highfalutintodd/R2UppitySpinner_ALT); based on the community v3.5.3 entry",
+  "generatedFrom": "Uppity Spinner ALT v4.0.0 (the clean-sheet rewrite, highfalutintodd/R2UppitySpinner_ALT); based on the community v3.5.3 entry",
   "enums": {
     "uppity.lightMode": {
       "label": "Light Kit Mode",
@@ -177,14 +177,14 @@
       "name": "R2 Uppity Spinner ALT (Periscope)",
       "kind": "device-native",
       "confidence": "community",
-      "firmware": "v4.0.0-beta.5",
+      "firmware": "v4.0.0",
       "routing": {
         "class": "broadcast",
         "nativeWrapper": "none",
         "durationSuffix": {
           "supported": false
         },
-        "notes": "Every v3 :P/#P command keeps its syntax, so this entry also drives boards on v3.5.3 and later; the commands marked (v4) are new in 4.0, and RC mode is v3 only. v4: the same :P/#P grammar on the command serial (Marcduino bus), the USB console and, when the builder turns it on, the WCB mesh as its own client device (off by default). :PX, ?STOP and &ESTOP latch an E-STOP that only #PRESUME, the board's web page or &ESTOP,RESET releases. With the mesh on it sends &PERI,HB/POS/STATE/FAULT telemetry. Settings, unlocking and rescue commands are refused from the mesh; the bus refuses the rescue override. From 4.0.0-beta.2, :PP0 only ever goes down and :PP100 only ever up: after a power-up away from both switches :PP0 is refused until a switch is reached, so use :PH (it rises to the top first, then lowers). From 4.0.0-beta.4, :PM0 turns random mode off; on older firmware, v3 included, it starts random mode. From 4.0.0-beta.5, a number of minutes after :PMG, :PMM or :PMA ends the show by itself and stows the periscope (:PH); older firmware ignores the limit and keeps going."
+        "notes": "Every v3 :P/#P command keeps its syntax, so this entry also drives boards on v3.5.3 and later; the commands marked (v4) are new in 4.0, and RC mode is v3 only. v4: the same :P/#P grammar on the command serial (Marcduino bus), the USB console and, when the builder turns it on, the WCB mesh as its own client device (off by default). :PX, ?STOP and &ESTOP latch an E-STOP that only #PRESUME, the board's web page or &ESTOP,RESET releases. With the mesh on it sends &PERI,HB/POS/STATE/FAULT telemetry to the controller (board 20) only. Settings, unlocking and rescue commands are refused from the mesh; the bus refuses the rescue override. From 4.0.0-beta.2, :PP0 only ever goes down and :PP100 only ever up: after a power-up away from both switches :PP0 is refused until a switch is reached, so use :PH (it rises to the top first, then lowers). From 4.0.0-beta.4, :PM0 turns random mode off; on older firmware, v3 included, it starts random mode. From 4.0.0-beta.5, a number of minutes after :PMG, :PMM or :PMA ends the show by itself and stows the periscope (:PH); older firmware ignores the limit and keeps going. From 4.0.0-beta.7 the time may be given in seconds with an S (:PMG,90S, up to 86400); without the S it is minutes. Older firmware reads :PMG,90S as no limit."
       },
       "commands": [
         {
@@ -523,7 +523,7 @@
         },
         {
           "id": "uppity.movemode.timed",
-          "name": "Timed Random Mode, then Stow (v4.0.0-beta.5 and later; no limit on older firmware)",
+          "name": "Timed Random Mode in Minutes, then Stow (v4.0.0-beta.5 and later; no limit on older firmware)",
           "safety": "movement",
           "encoder": "template",
           "template": ":PM{level},{minutes}",
@@ -549,6 +549,36 @@
             ":PMA,2"
           ],
           "commentLabel": "Uppity random {level} for {minutes} min",
+          "category": "Sequences"
+        },
+        {
+          "id": "uppity.movemode.timedSeconds",
+          "name": "Timed Random Mode in Seconds, then Stow (v4.0.0-beta.7 and later; older firmware ignores the limit)",
+          "safety": "movement",
+          "encoder": "template",
+          "template": ":PM{level},{seconds}S",
+          "params": [
+            {
+              "name": "level",
+              "enum": "uppity.aggressiveness",
+              "required": true,
+              "default": "M"
+            },
+            {
+              "name": "seconds",
+              "type": "int",
+              "min": 1,
+              "max": 86400,
+              "required": true,
+              "default": 90
+            }
+          ],
+          "examples": [
+            ":PMG,90S",
+            ":PMM,30S",
+            ":PMA,45S"
+          ],
+          "commentLabel": "Uppity random {level} for {seconds} s",
           "category": "Sequences"
         },
         {
@@ -1131,7 +1161,7 @@
         },
         {
           "id": "uppity.cfg.softHome",
-          "name": "Gentle Finish When Homing (v4; center the head again after changing it)",
+          "name": "Gentle Finish When Homing (v4.0.0-beta.3 and later; center the head again after changing it)",
           "category": "Setup",
           "safety": "config",
           "encoder": "template",
