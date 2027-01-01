@@ -2,9 +2,9 @@
   "$schema": "droidnet-command-library/releases/v1",
   "_comment": "Update pointer for the 'Update Library' flow. A device fetches this file, compares latest.libraryVersion to its installed catalog, and (if newer) downloads latest.url (the catalog manifest), then fetches each board listed in manifest.boards in order, validates them, and loads them via loadLibrary(boards, { libraryVersion }).",
   "latest": {
-    "libraryVersion": "4.9.0",
+    "libraryVersion": "4.10.0",
     "schemaVersion": "v1",
-    "releasedAt": "2026-12-30",
+    "releasedAt": "2027-01-01",
     "url": "https://raw.githubusercontent.com/travisccook/droidnet-command-library/main/libraries/manifest.json",
     "notes": "Minor: new board SmokeCell · DroidNet, a smoke cell on the WCB mesh: smoke, fans, three lights with brightness, strobe (steady or random), glow, pulse, flicker, sparks, surge, dying lamp, chase, everything off, version and state. No ids removed or renamed; other boards unchanged."
   },
@@ -12,7 +12,7 @@
     {
       "id": "droidnet-astromech",
       "name": "DroidNet Astromech Boards",
-      "libraryVersion": "4.9.0",
+      "libraryVersion": "4.10.0",
       "schemaVersion": "v1",
       "url": "https://raw.githubusercontent.com/travisccook/droidnet-command-library/main/libraries/manifest.json"
     }
