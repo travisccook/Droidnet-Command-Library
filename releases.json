@@ -6,7 +6,7 @@
     "schemaVersion": "v1",
     "releasedAt": "2026-12-30",
     "url": "https://raw.githubusercontent.com/travisccook/droidnet-command-library/main/libraries/manifest.json",
-    "notes": "Minor: new board SmokeCell · DroidNet, a smoke cell on the WCB mesh: smoke, fans, three lights, strobe (steady or random), everything off, version and state. No ids removed or renamed; other boards unchanged."
+    "notes": "Minor: new board SmokeCell · DroidNet, a smoke cell on the WCB mesh: smoke, fans, three lights with brightness, strobe (steady or random), glow, pulse, flicker, sparks, chase, everything off, version and state. No ids removed or renamed; other boards unchanged."
   },
   "libraries": [
     {

@@ -33,6 +33,27 @@
           "label": "Right"
         }
       ]
+    },
+    "smokecell.chase": {
+      "label": "Lights",
+      "values": [
+        {
+          "code": "LMR",
+          "label": "All three"
+        },
+        {
+          "code": "LM",
+          "label": "Left & Middle"
+        },
+        {
+          "code": "LR",
+          "label": "Left & Right"
+        },
+        {
+          "code": "MR",
+          "label": "Middle & Right"
+        }
+      ]
     }
   },
   "components": [
@@ -45,7 +66,7 @@
       "routing": {
         "class": "broadcast",
         "nativeWrapper": "none",
-        "notes": "A smoke cell on the WCB mesh. Send to it by name: ;wSmokeCell,#SMS5. Every time is in seconds and runs on the cell. Lights and strobe take it as |seconds at the end; without it, lights stay on 3 s and a strobe runs 1 s. There is no maximum, and 0 turns off what the command names. Never make smoke with a dry tank. Flashing above 3 a second, and random, can trigger seizures in sensitive people.",
+        "notes": "A smoke cell on the WCB mesh. Send to it by name: ;wSmokeCell,#SMS5. Every time is in seconds and runs on the cell. Light commands take it as |seconds at the end; without it each has its own, 1 to 6 s. There is no maximum, and 0 turns off what the command names. Never make smoke with a dry tank. Flashing above 3 a second, random flashing, flicker and sparks can trigger seizures in sensitive people.",
         "durationSuffix": {
           "supported": true,
           "sep": "|",
@@ -134,6 +155,261 @@
             "#SMT:R,R|1"
           ],
           "commentLabel": "Smoke cell random flashes {lights}"
+        },
+        {
+          "id": "smokecell.lights.dimmed",
+          "name": "Lights On, Dimmed",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SML:{lights},{brightness}",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.lights",
+              "default": "LMR"
+            },
+            {
+              "name": "brightness",
+              "label": "Brightness (1–100)",
+              "type": "int",
+              "min": 1,
+              "max": 100,
+              "default": 40,
+              "required": true
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SML:LMR,40",
+            "#SML:LR,40|10"
+          ],
+          "commentLabel": "Smoke cell lights {lights} at {brightness}"
+        },
+        {
+          "id": "smokecell.strobe.dimmed",
+          "name": "Strobe, Dimmed",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SMT:{lights},{speed},{brightness}",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.lights",
+              "default": "LMR"
+            },
+            {
+              "name": "speed",
+              "label": "Flashes a second (1–20; above 3 can trigger seizures)",
+              "type": "int",
+              "min": 1,
+              "max": 20,
+              "default": 3,
+              "required": true
+            },
+            {
+              "name": "brightness",
+              "label": "Brightness (1–100)",
+              "type": "int",
+              "min": 1,
+              "max": 100,
+              "default": 40,
+              "required": true
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SMT:LMR,3,40",
+            "#SMT:LMR,8,40|10"
+          ],
+          "commentLabel": "Smoke cell strobe {lights} {speed}/s at {brightness}"
+        },
+        {
+          "id": "smokecell.glow",
+          "name": "Glow",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SMG:{lights},{brightness},{up},{down}",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.lights",
+              "default": "LMR"
+            },
+            {
+              "name": "brightness",
+              "label": "Brightness (1–100)",
+              "type": "int",
+              "min": 1,
+              "max": 100,
+              "default": 100,
+              "required": true
+            },
+            {
+              "name": "up",
+              "label": "Seconds to fade up",
+              "type": "int",
+              "min": 0,
+              "max": 99999,
+              "default": 1,
+              "required": true
+            },
+            {
+              "name": "down",
+              "label": "Seconds to fade out",
+              "type": "int",
+              "min": 0,
+              "max": 99999,
+              "default": 1,
+              "required": true
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SMG:LMR,100,1,1",
+            "#SMG:LMR,100,2,3|10"
+          ],
+          "commentLabel": "Smoke cell glow {lights}"
+        },
+        {
+          "id": "smokecell.pulse",
+          "name": "Pulse",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SMP:{lights},{brightness},{breath}",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.lights",
+              "default": "LMR"
+            },
+            {
+              "name": "brightness",
+              "label": "Brightness (1–100)",
+              "type": "int",
+              "min": 1,
+              "max": 100,
+              "default": 100,
+              "required": true
+            },
+            {
+              "name": "breath",
+              "label": "Seconds a breath (1–20)",
+              "type": "int",
+              "min": 1,
+              "max": 20,
+              "default": 3,
+              "required": true
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SMP:LMR,100,3",
+            "#SMP:M,60,3|12"
+          ],
+          "commentLabel": "Smoke cell pulse {lights}"
+        },
+        {
+          "id": "smokecell.flicker",
+          "name": "Flicker (can trigger seizures)",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SMK:{lights},{brightness}",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.lights",
+              "default": "LMR"
+            },
+            {
+              "name": "brightness",
+              "label": "Brightness (1–100)",
+              "type": "int",
+              "min": 1,
+              "max": 100,
+              "default": 100,
+              "required": true
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SMK:LMR,100",
+            "#SMK:LMR,80|10"
+          ],
+          "commentLabel": "Smoke cell flicker {lights}"
+        },
+        {
+          "id": "smokecell.sparks",
+          "name": "Sparks (can trigger seizures)",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SMZ:{lights},{brightness}",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.lights",
+              "default": "LMR"
+            },
+            {
+              "name": "brightness",
+              "label": "Brightness (1–100)",
+              "type": "int",
+              "min": 1,
+              "max": 100,
+              "default": 100,
+              "required": true
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SMZ:LMR,100",
+            "#SMZ:LR,100|5"
+          ],
+          "commentLabel": "Smoke cell sparks {lights}"
+        },
+        {
+          "id": "smokecell.chase",
+          "name": "Chase",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SMC:{lights},{speed},{brightness}",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.chase",
+              "default": "LMR"
+            },
+            {
+              "name": "speed",
+              "label": "Lights a second (1–20)",
+              "type": "int",
+              "min": 1,
+              "max": 20,
+              "default": 4,
+              "required": true
+            },
+            {
+              "name": "brightness",
+              "label": "Brightness (1–100)",
+              "type": "int",
+              "min": 1,
+              "max": 100,
+              "default": 100,
+              "required": true
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SMC:LMR,4,100",
+            "#SMC:LR,4,100|5"
+          ],
+          "commentLabel": "Smoke cell chase {lights} {speed}/s"
         },
         {
           "id": "smokecell.smoke",
