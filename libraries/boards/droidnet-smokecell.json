@@ -66,7 +66,7 @@
       "routing": {
         "class": "broadcast",
         "nativeWrapper": "none",
-        "notes": "A smoke cell on the WCB mesh. Send to it by name: ;wSmokeCell,#SMS5. Every time is in seconds and runs on the cell. Light commands take it as |seconds at the end; without it each has its own, 1 to 6 s. There is no maximum, and 0 turns off what the command names. Never make smoke with a dry tank. Flashing above 3 a second, random flashing, flicker and sparks can trigger seizures in sensitive people.",
+        "notes": "A smoke cell on the WCB mesh. Send to it by name: ;wSmokeCell,#SMS5. Every time is in seconds and runs on the cell. Light commands take it as |seconds at the end; without it each has its own, 1 to 6 s. There is no maximum, and 0 turns off what the command names. Never make smoke with a dry tank. Flashing above 3 a second, random flashing, flicker, sparks, surge and dying lamp can trigger seizures in sensitive people.",
         "durationSuffix": {
           "supported": true,
           "sep": "|",
@@ -371,6 +371,66 @@
             "#SMZ:LR,100|5"
           ],
           "commentLabel": "Smoke cell sparks {lights}"
+        },
+        {
+          "id": "smokecell.surge",
+          "name": "Surge (can trigger seizures)",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SMU:{lights},{brightness}",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.lights",
+              "default": "LMR"
+            },
+            {
+              "name": "brightness",
+              "label": "Brightness (1–100)",
+              "type": "int",
+              "min": 1,
+              "max": 100,
+              "default": 100,
+              "required": true
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SMU:LMR,100",
+            "#SMU:LMR,100|3"
+          ],
+          "commentLabel": "Smoke cell surge {lights}"
+        },
+        {
+          "id": "smokecell.dying",
+          "name": "Dying Lamp (can trigger seizures)",
+          "safety": "cosmetic",
+          "category": "Lighting",
+          "encoder": "template",
+          "template": "#SMD:{lights},{brightness}",
+          "params": [
+            {
+              "name": "lights",
+              "enum": "smokecell.lights",
+              "default": "LMR"
+            },
+            {
+              "name": "brightness",
+              "label": "Brightness (1–100)",
+              "type": "int",
+              "min": 1,
+              "max": 100,
+              "default": 100,
+              "required": true
+            }
+          ],
+          "supportsDuration": true,
+          "examples": [
+            "#SMD:LMR,100",
+            "#SMD:LR,80|10"
+          ],
+          "commentLabel": "Smoke cell dying lamp {lights}"
         },
         {
           "id": "smokecell.chase",
